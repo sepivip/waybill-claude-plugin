@@ -546,6 +546,16 @@ when the user has more than one.
   number), show them and ask which one is meant; never pick one yourself.
 - In 1C balances `advances` is negative and `net` is `debt + advances`;
   never subtract advances from debt.
+- For "the last sale to X" or "what did we invoice X", use
+  `onesoft_list_documents` with the counterparty's `ref_key` and a window
+  of up to a year; it lists newest first with the author. For "who posted
+  last", use `onesoft_recent_postings`. `onesoft_sales_by_customer` gives
+  each customer's share and ABC class (A: the customers that make the
+  first 80% of sales, B: the next 15%, C: the rest); the class is worked
+  out from 1C's sums, so say so when you report it.
+- When an answer lists `absent_columns` or `register_lacks`, that field
+  is not in the data this 1C base publishes. Say it is not available
+  there, not that the value is empty.
 - If `onesoft_check_connection` reports `NOT_PUBLISHED` or
   `CONTENT_EMPTY`, a 1C administrator has a one-time step to do: point
   them to https://waybill.ge/dashboard/integrations/onesoft/setup. For
