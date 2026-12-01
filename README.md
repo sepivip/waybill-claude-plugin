@@ -42,10 +42,7 @@ rates, in plain language.
   at once, or a waybill's goods together with services such as labour,
   a call-out or transport, and rename, add or remove lines on a saved
   invoice (for example to add the client's order number) before it is
-  sent. Fill a VAT return's invoice annex: list the month's VAT
-  declarations and attach the month's e-invoices to the draft you
-  created on decl.rs.ge. Claude checks every invoice first, attaches
-  only after you confirm, and never files the declaration.
+  sent.
 - **Balance.ge accounting (read-only):** clients and vendors, items
   (found by code, barcode or name), stock levels, prices, the fixed-asset
   register (where each asset is and who holds it), sales, returns,
