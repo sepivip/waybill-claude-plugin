@@ -438,8 +438,17 @@ for them.
   was read, and `errors` any account or bank that could not be (then
   `complete` is false; tell the user which). `bank_statement_summary`
   reads one account; when several match, `remediation.accounts` lists
-  them to choose from. Each call covers at most 31 days. Transaction
-  amounts are positive; `direction` gives the sign.
+  them to choose from. Each call covers at most the bank's
+  `max_window_days` (367 at Bank of Georgia, 31 at TBC Bank and
+  ProCredit Bank): search a long period at Bank of Georgia in one call,
+  not month by month, which runs into the bank's request limit. Read each
+  account's `truncated_reason` in `accounts`. Split a period only when it
+  is longer than the bank's `max_window_days` or an account answers
+  `read_cap`; for `rate_limited` repeat the same call once after a few
+  minutes, and if it is still `rate_limited`, report the answer as
+  incomplete. A `truncated` answer may lack the newest entries: never state a last payment date
+  from it.
+  Transaction amounts are positive; `direction` gives the sign.
 - Each transaction has `amount_gel`, the amount in lari (`fx_source`
   says whether it is the bank's own figure or the National Bank of
   Georgia's rate for the day), and a `type`: incoming_transfer,
