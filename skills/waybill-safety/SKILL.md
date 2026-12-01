@@ -117,10 +117,11 @@ To fill a VAT return's invoice annex, find the declaration with
 `list_vat_declarations` (the user creates the draft on decl.rs.ge
 first) and the month's invoices with `list_invoices`. Run
 `attach_invoices_to_declaration` with `validate_only: true`, show the
-result, and attach only after a clear yes. A received invoice is
-attached only once confirmed (`not_confirmed` otherwise): confirming it
-is the user's decision, so never confirm one to get it into a
-declaration. Never send or file a declaration.
+result, and attach only after a clear yes. An invoice is attached only
+once its buyer confirmed it. A received invoice that is not confirmed
+(`not_confirmed`) is the user's to confirm, so never confirm one to get
+it into a declaration. An issued invoice its buyer has not confirmed
+yet (`buyer_not_confirmed`) waits for the buyer: attach it later. Never send or file a declaration.
 
 An invoice comment (კომენტარი), such as the client's invoice or quote
 number or the euro rate, goes in `note` on the call that creates the
