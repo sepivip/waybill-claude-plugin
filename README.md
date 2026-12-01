@@ -55,8 +55,10 @@ rates, in plain language.
 - **1C accounting (read-only):** your own 1C publication (for example one
   hosted by OneSoft): items, customers and suppliers, a counterparty's
   contracts, stock, prices, receivables and payables, cash, exchange
-  rates, one document's lines, account turnovers and the trial balance.
-  Nothing is created, changed or posted in 1C.
+  rates, one document's lines, account turnovers and the trial balance,
+  documents by period and customer with their author, the newest
+  postings, sales per customer with ABC classes, a counterparty's
+  contacts and the 1C users. Nothing is created, changed or posted in 1C.
 - **Bank of Georgia accounts (read-only):** current balances,
   transactions filtered by direction, counterparty, amount or payment
   purpose, and period totals with daily balances, for the accounts you
