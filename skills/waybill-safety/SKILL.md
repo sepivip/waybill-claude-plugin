@@ -1,6 +1,6 @@
 ---
 name: waybill-safety
-description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, the banks, NAPR or NBG). Show a waybill or e-invoice draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm saved-draft edits before update_waybill_draft and activation, find e-invoices with list_invoices, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices rather than bookings, keep 1C trial balance windows narrow, remember that the bank tools only read and never move money, never search the public registry for people or report a guess when NAPR or NBG is unavailable, and never ask for passwords or API keys in chat.
+description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, the banks, NAPR or NBG). Show a waybill or e-invoice draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm saved-draft edits before update_waybill_draft and activation, find e-invoices with list_invoices, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices rather than bookings, keep 1C trial balance windows narrow, remember the bank tools only read, never move money, never search the public registry for people or report a guess when NAPR or NBG is unavailable, and never ask for passwords or API keys in chat.
 ---
 
 # waybill.ge safety
@@ -53,6 +53,11 @@ happen and obtain an explicit "yes" (or an equally clear instruction):
   Call it with `validate_only: true` first and show the declaration
   number and period and every invoice with its outcome. It never sends
   the declaration: filing stays with the user on decl.rs.ge.
+- `confirm_received_invoices`: confirms e-invoices the company received,
+  as their buyer. RS.GE has no call to undo it. Confirm only the
+  invoices the user named, never "all" on your own: call it with
+  `validate_only: true` first, show each invoice's seller, number, date
+  and amount, and confirm only after a clear yes to that set.
 - `confirm_special_invoice`: confirms a petroleum special invoice
   (სპეც-ანგარიშ-ფაქტურა) a supplier sent to the company, or a sent
   correction of one. It is a tax act the buyer cannot undo. Call it with
@@ -119,8 +124,10 @@ first) and the month's invoices with `list_invoices`. Run
 `attach_invoices_to_declaration` with `validate_only: true`, show the
 result, and attach only after a clear yes. An invoice is attached only
 once its buyer confirmed it. A received invoice that is not confirmed
-(`not_confirmed`) is the user's to confirm, so never confirm one to get
-it into a declaration. An issued invoice its buyer has not confirmed
+(`not_confirmed`) is the user's to confirm: never confirm one on your
+own to get it into a declaration. When the user asks, confirm exactly
+the invoices they name with `confirm_received_invoices`, then attach
+them. An issued invoice its buyer has not confirmed
 yet (`buyer_not_confirmed`) waits for the buyer: attach it later. Never send or file a declaration.
 
 An invoice comment (კომენტარი), such as the client's invoice or quote
