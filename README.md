@@ -42,7 +42,8 @@ rates, in plain language.
   at once, or a waybill's goods together with services such as labour,
   a call-out or transport, and rename, add or remove lines on a saved
   invoice (for example to add the client's order number) before it is
-  sent.
+  sent. Delete saved drafts that were never sent, after you confirm
+  which ones.
 - **Balance.ge accounting (read-only):** clients and vendors, items
   (found by code, barcode or name), stock levels, prices, the fixed-asset
   register (where each asset is and who holds it), sales, returns,
@@ -89,7 +90,7 @@ The plugin adds one remote MCP server, `waybill`, at
 `https://waybill.ge/mcp`, and two skills. The `waybill-safety` skill
 has Claude show you a waybill or e-invoice draft and wait for an
 explicit yes before editing a saved draft or a binding RS.GE action (activate, close, correct,
-send to a transporter, confirm, create invoice, correct or send an
+send to a transporter, confirm, create invoice, correct, send or delete an
 e-invoice, offset an advance, attach invoices to a VAT declaration), treat QuickShipper
 quotes as prices rather than bookings, keep slow 1C trial balance windows
 narrow, treat the bank tools as read-only, never search the
