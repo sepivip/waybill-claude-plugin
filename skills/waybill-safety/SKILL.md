@@ -1,6 +1,6 @@
 ---
 name: waybill-safety
-description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, the banks, NAPR or NBG). Show a waybill or e-invoice draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm saved-draft edits before update_waybill_draft and activation, find e-invoices with list_invoices, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices rather than bookings, keep 1C trial balance windows narrow, remember the bank tools only read, never move money, never search the public registry for people or report a guess when NAPR or NBG is unavailable, and never ask for passwords or API keys in chat.
+description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, the banks, NAPR or NBG). Show a waybill or e-invoice draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm saved-draft edits before update_waybill_draft and activation, find e-invoices with list_invoices, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, not bookings, keep 1C trial balance windows narrow, remember the bank tools only read, never search the public registry for people or report a guess when NAPR or NBG is unavailable, and never ask for passwords or API keys in chat.
 ---
 
 # waybill.ge safety
@@ -38,6 +38,12 @@ happen and obtain an explicit "yes" (or an equally clear instruction):
 - `update_invoice_lines`: renames, changes, adds or deletes lines of a
   saved (unsent) invoice. Show each changed line before and after, the
   added and removed lines, and the new total.
+- `delete_invoice_drafts`: deletes saved e-invoices that were never
+  sent. A deleted draft cannot be restored. Delete only the drafts the
+  user named, never "all drafts" on your own: call it with
+  `validate_only: true` first, show each draft's buyer, operation month
+  and amount, and delete only after a clear yes to that set. A sent
+  invoice is changed with `correct_invoice`, not deleted.
 - `correct_invoice`: prepares a correction of an e-invoice the company
   already sent (a new price or quantity, goods returned, a changed or
   cancelled operation). It is saved unsent, and an invoice has one
@@ -139,8 +145,8 @@ added or changed afterwards, and an advance invoice cannot carry one.
 A comment holds at most 500 bytes: about 166 Georgian letters, or up to
 500 Latin letters, digits and spaces (`note_too_long` otherwise).
 When a save fails with `note_not_saved`, the draft exists but lacks the
-requested comment (RS.GE dropped it or stored a different one): tell the
-user to delete it on eservices.rs.ge and save again.
+requested comment (RS.GE dropped it or stored a different one): offer to
+delete it with `delete_invoice_drafts` (after a clear yes) and save again.
 
 Without a clear instruction for the displayed action, do not call the
 tool. Offer to prepare revised details instead.
@@ -204,7 +210,7 @@ its id as `invoice_id` only once the user agrees it is this one: a save
 with `invoice_id` replaces that invoice's lines and waybills. If the lost
 call carried a `note`, reuse the draft (without `note`) only when
 `get_invoice` shows its `note` exactly as sent; a different comment
-means deleting the draft on eservices.rs.ge and saving again. A null
+means deleting the draft with `delete_invoice_drafts` and saving again. A null
 `note` can also be a failed read, so check eservices.rs.ge before
 advising a delete. After a timeout
 with no draft named, wait two minutes or check `list_invoices` before
