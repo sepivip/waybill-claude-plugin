@@ -371,6 +371,12 @@ several items share the name, say the postings may belong to any of
 them. Find a client or vendor by part of its name
 with `name` on `balance_list_clients` or `balance_list_vendors`.
 
+Balance balances and stock are read at the START of `as_of_date`: that
+day's documents are not counted. For a month-end figure (or any "end of
+day"), pass the last day with `end_of_day=true` (as_of_date=2026-11-30,
+end_of_day=true is the end of November), and say which one `balance_at`
+names. Never take the last day of the month without it as the month-end.
+
 Find a product with `balance_find_item` (code, barcode or name) before
 reading its stock or price. Balance sends no zero stock: when an item
 shows none, read `balance_get_stocks` with the item and
