@@ -281,6 +281,7 @@ reconnect, or start a new session.
 ## Links
 
 - Documentation: <https://waybill.ge/developers>
+- What's new: <https://waybill.ge/changelog> (or ask Claude "what's new in waybill.ge?")
 - Privacy policy: <https://waybill.ge/privacy>
 - Support: [hello@waybill.ge](mailto:hello@waybill.ge)
 
