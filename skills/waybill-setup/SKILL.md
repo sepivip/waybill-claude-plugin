@@ -128,7 +128,8 @@ OAuth tokens in chat. waybill.ge never needs them in chat.
   ends at `period_end`. Use the date the error returns; never assume the 1st
   for a paid account. The error carries the message in English and Georgian
   (`message_ka`); show the user's language. `whoami`, `check_credentials`,
-  `get_quota_status` and `get_egress_ip` never count and still work then.
+  `get_quota_status`, `get_egress_ip` and `whats_new` never count and still
+  work then.
 - `RATE_LIMITED` from `check_credentials` or `get_egress_ip`: wait
   `retry_after_seconds` before trying again. Do not retry in a loop.
 - `RATE_LIMITED` with reason `lookup_misses` from `get_invoice`,
@@ -136,6 +137,15 @@ OAuth tokens in chat. waybill.ge never needs them in chat.
   too many ids found nothing. Stop trying ids; find the
   document with the list tool the message names (`list_invoices`,
   `list_seller_waybills` or `list_buyer_waybills`), or ask the user.
+
+## What's new
+
+When the user asks what is new or what changed in waybill.ge, or expects a
+tool or option you do not see, call `whats_new` (optionally with `since`).
+Answer from what it returns, and point to the
+[changelog](https://waybill.ge/changelog). If a tool it lists is missing from
+your tools, tell the user how to refresh the tool list (the answer's
+`missing_a_tool` says how for each AI app).
 
 Balance.ge business data, QuickShipper deliveries, 1C accounting and bank
 accounts stay read-only. Credential checks may update
