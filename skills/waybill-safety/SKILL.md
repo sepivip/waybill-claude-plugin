@@ -1,6 +1,6 @@
 ---
 name: waybill-safety
-description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, the banks, NAPR or NBG). Show a waybill or e-invoice draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm saved-draft edits before update_waybill_draft and activation, find e-invoices with list_invoices, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, not bookings, keep 1C trial balance windows narrow, remember the bank tools only read, never search the public registry for people or report a guess when NAPR or NBG is unavailable, and never ask for passwords or API keys in chat.
+description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, the banks, NAPR or NBG). Show a waybill or e-invoice draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, replace_invoice_draft, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm draft edits before update_waybill_draft and activation, find e-invoices with list_invoices, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, not bookings, keep 1C trial balance windows narrow, remember the bank tools only read, never search the public registry for people or guess when NAPR or NBG is down, and never ask for passwords or API keys in chat.
 ---
 
 # waybill.ge safety
@@ -44,6 +44,12 @@ happen and obtain an explicit "yes" (or an equally clear instruction):
   `validate_only: true` first, show each draft's buyer, operation month
   and amount, and delete only after a clear yes to that set. A sent
   invoice is changed with `correct_invoice`, not deleted.
+- `replace_invoice_draft`: gives a saved, unsent e-invoice a new comment
+  by saving a copy with the comment, moving its waybills and deleting the
+  old draft. The draft gets a new `invoice_id`. Call it with
+  `validate_only: true` first, show the draft (buyer, month, lines,
+  waybills, total) with the old and new comment, and replace only after a
+  clear yes. Use the new id afterwards.
 - `correct_invoice`: prepares a correction of an e-invoice the company
   already sent (a new price or quantity, goods returned, a changed or
   cancelled operation). It is saved unsent, and an invoice has one
@@ -141,7 +147,11 @@ number or the euro rate, goes in `note` on the call that creates the
 invoice (`save_supply_invoice`, `save_invoice_from_waybills` or
 `save_invoice_from_waybill`), and the buyer sees it. Show it with the
 draft. RS.GE keeps a comment only from that first save: it cannot be
-added or changed afterwards, and an advance invoice cannot carry one.
+changed in place, and an advance invoice cannot carry one. To add, change
+or remove the comment of a saved, unsent draft, use `replace_invoice_draft`
+(after a clear yes; the draft gets a new id). A sent invoice's comment is
+changed only by the user on eservices.rs.ge (open the invoice, edit
+კომენტარი, save): never copy a sent invoice.
 A comment holds at most 500 bytes: about 166 Georgian letters, or up to
 500 Latin letters, digits and spaces (`note_too_long` otherwise).
 When a save fails with `note_not_saved`, the draft exists but lacks the

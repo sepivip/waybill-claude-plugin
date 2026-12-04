@@ -44,7 +44,8 @@ rates, in plain language.
   a call-out or transport, and rename, add or remove lines on a saved
   invoice (for example to add the client's order number) before it is
   sent. Delete saved drafts that were never sent, after you confirm
-  which ones.
+  which ones, or give a saved draft a new comment (it becomes a new
+  draft with a new ID).
 - **Balance.ge accounting (read-only):** clients and vendors, items
   (found by code, barcode or name), stock levels, prices, the fixed-asset
   register (where each asset is and who holds it), sales, returns,
