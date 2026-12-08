@@ -32,7 +32,9 @@ rates, in plain language.
 - **RS.GE e-invoices:** find invoices you issued or received by
   counterparty, date, RS.GE number or amount, add up a month's output
   and input VAT in one step, confirm the received invoices you name as
-  their buyer after you see them and say yes, issue an advance invoice
+  their buyer after you see them and say yes, ask the sellers of
+  waybills you received for their missing invoices (one request per
+  seller and month, sent after you confirm), issue an advance invoice
   for a prepayment or a regular invoice without a waybill, send it to
   the buyer after you confirm, and complete an advance by offsetting its
   VAT against the final invoice. Correct an invoice you already sent (a

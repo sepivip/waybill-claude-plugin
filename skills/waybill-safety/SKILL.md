@@ -1,6 +1,6 @@
 ---
 name: waybill-safety
-description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, the banks, NAPR or NBG). Show a waybill or e-invoice draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, replace_invoice_draft, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm draft edits before update_waybill_draft and activation, find e-invoices with list_invoices, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, not bookings, keep 1C trial balance windows narrow, remember the bank tools only read, never search the public registry for people or guess when NAPR or NBG is down, and never ask for passwords or API keys in chat.
+description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, the banks, NAPR or NBG). Show the draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, replace_invoice_draft, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, request_invoices_from_sellers, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm draft edits before update_waybill_draft and activation, find e-invoices with list_invoices, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, keep 1C trial balance windows narrow, remember the bank tools only read, never search the public registry for people or guess when NAPR or NBG is down, and never ask for passwords or API keys in chat.
 ---
 
 # waybill.ge safety
@@ -70,6 +70,14 @@ happen and obtain an explicit "yes" (or an equally clear instruction):
   invoices the user named, never "all" on your own: call it with
   `validate_only: true` first, show each invoice's seller, number, date
   and amount, and confirm only after a clear yes to that set.
+- `request_invoices_from_sellers`: asks the sellers of received waybills
+  for their e-invoices on RS.GE, one request per seller and month. Each
+  seller sees the request, and the tool cannot take it back. Request
+  only for the waybills the user named: call it with
+  `validate_only: true` first, show each request (seller, month,
+  waybills) and the waybills it skips, and send only after a clear yes.
+  Use `remind: true` only when the user wants to ask a seller again for
+  a month already requested.
 - `confirm_special_invoice`: confirms a petroleum special invoice
   (სპეც-ანგარიშ-ფაქტურა) a supplier sent to the company, or a sent
   correction of one. It is a tax act the buyer cannot undo. Call it with
