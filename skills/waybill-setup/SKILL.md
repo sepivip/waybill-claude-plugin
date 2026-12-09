@@ -1,15 +1,16 @@
 ---
 name: waybill-setup
-description: Help users sign in to waybill.ge, connect RS.GE, Balance.ge, QuickShipper, a 1C (OneSoft) publication, Bank of Georgia, TBC Bank or ProCredit Bank accounts, and resolve missing credentials or company connections when using the waybill.ge connector or plugin. The NAPR registry and NBG rate lookups need no connection.
+description: Help users sign in to waybill.ge, connect RS.GE, Balance.ge, QuickShipper, a 1C (OneSoft) publication, GeoNav, Bank of Georgia, TBC Bank or ProCredit Bank accounts, and resolve missing credentials or company connections when using the waybill.ge connector or plugin. The NAPR registry and NBG rate lookups need no connection.
 ---
 
 # Set up waybill.ge
 
 waybill.ge connects a business's RS.GE waybills and e-invoices, its
 read-only Balance.ge accounting, its read-only QuickShipper deliveries,
-its read-only 1C (OneSoft) accounting and its read-only Bank of Georgia,
+its read-only 1C (OneSoft) accounting, its read-only GeoNav fleet
+tracking and its read-only Bank of Georgia,
 TBC Bank and ProCredit Bank accounts. Each system needs its own connection; having RS.GE credentials
-does not establish a Balance.ge, QuickShipper, 1C or bank connection. The
+does not establish a Balance.ge, QuickShipper, 1C, GeoNav or bank connection. The
 public registry (NAPR) and National Bank of Georgia rate tools read public
 sources and need no connection, only the waybill.ge sign-in.
 
@@ -43,6 +44,10 @@ sources and need no connection, only the waybill.ge sign-in.
    [ProCredit connect page](https://waybill.ge/dashboard/integrations/procredit/connect).
    The [ProCredit setup guide](https://waybill.ge/dashboard/integrations/procredit/setup)
    walks through it; point to the guide rather than repeating the steps.
+   For GeoNav, the company's GeoNav administrator creates an API user
+   with a read-only role and its API key, and the user pastes the key on
+   the [GeoNav connect page](https://waybill.ge/dashboard/integrations/geonav/connect),
+   which shows each step.
    Credentials are stored encrypted, and disconnecting deletes them from
    waybill.ge.
 3. [Connector setup](https://waybill.ge/dashboard/connector) provides
@@ -51,8 +56,9 @@ sources and need no connection, only the waybill.ge sign-in.
 4. Once authenticated, use `list_rs_companies` for RS.GE,
    `balance_list_companies` for Balance.ge,
    `quickshipper_list_connections` for QuickShipper,
-   `onesoft_list_connections` for 1C or `bank_list_connections` for
-   the banks as relevant to the request.
+   `onesoft_list_connections` for 1C, `geonav_list_connections` for
+   GeoNav or `bank_list_connections` for the banks as relevant to the
+   request.
    `whoami` reports the selected RS.GE company. Use the returned labels,
    and carry the user's selected company into subsequent calls.
 
@@ -147,8 +153,8 @@ Answer from what it returns, and point to the
 your tools, tell the user how to refresh the tool list (the answer's
 `missing_a_tool` says how for each AI app).
 
-Balance.ge business data, QuickShipper deliveries, 1C accounting and bank
-accounts stay read-only. Credential checks may update
+Balance.ge business data, QuickShipper deliveries, 1C accounting, GeoNav
+fleet data and bank accounts stay read-only. Credential checks may update
 connection-verification metadata on waybill.ge, but do not post to the
 ledger or act at the bank.
 For help, use [Support](https://waybill.ge/contact).

@@ -1,6 +1,6 @@
 ---
 name: waybill-safety
-description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, the banks, NAPR or NBG). Show the draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, replace_invoice_draft, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, request_invoices_from_sellers, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm draft edits before update_waybill_draft and activation, find e-invoices with list_invoices, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, keep 1C trial balance windows narrow, remember the bank tools only read, never search the public registry for people or guess when NAPR or NBG is down, and never ask for passwords or API keys in chat.
+description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, GeoNav, the banks, NAPR or NBG). Show the draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, replace_invoice_draft, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, request_invoices_from_sellers, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm draft edits before update_waybill_draft and activation, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, keep 1C trial balance windows narrow, remember the bank and GeoNav tools only read, never search the public registry for people or guess when NAPR or NBG is down, and never ask for passwords or API keys in chat.
 ---
 
 # waybill.ge safety
@@ -296,13 +296,14 @@ reverse charge, invoices registered later).
 
 Never ask the user to type an RS.GE, Balance.ge, QuickShipper or 1C
 password, service user password or API key, a Bank of Georgia Business
-Online or TBC Bank API integration client ID or secret, or a ProCredit
-Bank synchronization service user's name or password, into the
+Online or TBC Bank API integration client ID or secret, a GeoNav API
+key, or a ProCredit Bank synchronization service user's name or
+password, into the
 conversation, and do not repeat one if they paste it. Credentials belong
 in the waybill.ge dashboard, under Business integrations:
 https://waybill.ge/dashboard/integrations (RS.GE and Balance.ge
-companies, QuickShipper accounts, 1C publications and bank connections
-are connected and managed there; the banks' sections are
+companies, QuickShipper accounts, 1C publications, GeoNav accounts and
+bank connections are connected and managed there; the banks' sections are
 https://waybill.ge/dashboard/integrations#bog,
 https://waybill.ge/dashboard/integrations#tbc and
 https://waybill.ge/dashboard/integrations#procredit).
@@ -586,6 +587,27 @@ changed or cancelled at QuickShipper, so no confirmation is needed.
   of paging through every page.
 - If a QuickShipper connection needs a new login (`REAUTH_REQUIRED`),
   point the user to Business integrations to update it.
+
+## GeoNav is read-only
+
+The `geonav_*` tools only read the user's GeoNav GPS tracking account.
+Nothing changes in GeoNav and no command reaches a vehicle, so no
+confirmation is needed. Pass a label from `geonav_list_connections` as
+`connection` when the user has more than one.
+
+- Name a vehicle by the name `geonav_list_vehicles` returns (usually its
+  plate number) or its id. Dates are Tbilisi calendar days, and times
+  are Tbilisi time.
+- For distances and driving time, use `geonav_list_trips` and its
+  `totals`; `geonav_get_route` returns sampled points for drawing a
+  path, not for adding up kilometres.
+- An empty list of events with no `rules` means no alert rules are set
+  up in GeoNav, not that nothing happened. A null `odometer_km` means
+  this status read has no odometer reading: say so rather than estimate
+  one.
+- Never ask for the GeoNav API key in chat. The user connects GeoNav at
+  https://waybill.ge/dashboard/integrations/geonav/connect, and a
+  refused key is replaced there too.
 
 ## 1C (OneSoft) is read-only
 

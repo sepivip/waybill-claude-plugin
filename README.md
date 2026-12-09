@@ -3,9 +3,9 @@
 The financial connector for businesses in Georgia. This plugin connects
 Claude Code to [waybill.ge](https://waybill.ge), so you can issue and
 track RS.GE e-waybills and e-invoices, ask read-only questions about
-your Balance.ge or 1C (OneSoft) accounting, your QuickShipper deliveries
-and your Bank of Georgia, TBC Bank and ProCredit Bank accounts, and
-check companies in the public registry and the official NBG exchange
+your Balance.ge or 1C (OneSoft) accounting, your QuickShipper deliveries,
+your GeoNav vehicles and your Bank of Georgia, TBC Bank and ProCredit
+Bank accounts, and check companies in the public registry and the official NBG exchange
 rates, in plain language.
 
 ## What it does
@@ -57,6 +57,10 @@ rates, in plain language.
 - **QuickShipper deliveries (read-only):** live delivery quotes for a
   route, your recent orders by date or status, and one order's status
   history and tracking link. Nothing is booked, changed or canceled.
+- **GeoNav fleet tracking (read-only):** ask where your vehicles are,
+  how far each drove on a day, its trips, route and GeoNav alerts, with
+  fuel and engine readings. Nothing changes in GeoNav and no command
+  reaches a vehicle.
 - **1C accounting (read-only):** your own 1C publication (for example one
   hosted by OneSoft): items, customers and suppliers, a counterparty's
   contracts, stock, prices, receivables and payables, cash, exchange
@@ -97,11 +101,11 @@ explicit yes before editing a saved draft or a binding RS.GE action (activate, c
 send to a transporter, confirm, create invoice, correct, send or delete an
 e-invoice, offset an advance, attach invoices to a VAT declaration), treat QuickShipper
 quotes as prices rather than bookings, keep slow 1C trial balance windows
-narrow, treat the bank tools as read-only, never search the
+narrow, treat the bank and GeoNav tools as read-only, never search the
 public registry for people or report a guess when a public source is
 down, and never ask for your RS.GE, Balance.ge, QuickShipper or 1C
-passwords, your Bank of Georgia or TBC Bank API key or your ProCredit
-Bank service user's password in chat. A second skill, `waybill-setup`,
+passwords, your Bank of Georgia, TBC Bank or GeoNav API key or your
+ProCredit Bank service user's password in chat. A second skill, `waybill-setup`,
 helps you sign in, connect a system and fix a connection that stopped
 working.
 
@@ -157,7 +161,10 @@ Sign-in is OAuth. The plugin contains no API keys, tokens or passwords.
    Bank, you add a synchronization service user in ProCredit Internet
    Bank; the
    [ProCredit Bank guide](https://waybill.ge/dashboard/integrations/procredit/setup)
-   walks through it. These credentials are stored encrypted on
+   walks through it. For GeoNav, your GeoNav administrator creates an
+   API user with a read-only role and you paste its API key on the
+   [GeoNav connect page](https://waybill.ge/dashboard/integrations/geonav/connect),
+   which shows each step. These credentials are stored encrypted on
    waybill.ge (for QuickShipper only the login token QuickShipper
    issues) and never reach Claude. Disconnecting a bank connection
    deletes its key or service user from waybill.ge.
@@ -223,7 +230,15 @@ reconnect, or start a new session.
    Claude finds the customer, lists its contracts and reads the
    receivable per contract. Nothing is posted in 1C.
 
-8. **Bank balances and last week's money in and out**
+8. **Where the vans were yesterday**
+
+   > In GeoNav, how far did each vehicle drive yesterday, and which one
+   > is moving right now?
+
+   Claude reads the trips and the live status from GeoNav; nothing
+   changes there.
+
+9. **Bank balances and last week's money in and out**
 
    > What is the balance on our Bank of Georgia, TBC Bank and ProCredit
    > Bank accounts, and how much came in and went out of the TBC GEL
@@ -233,7 +248,7 @@ reconnect, or start a new session.
    statement summary. Nothing is paid, transferred or signed
    at the bank.
 
-9. **Check a new customer in the public registry, and today's USD rate**
+10. **Check a new customer in the public registry, and today's USD rate**
 
    > Before I invoice a new customer, check in the public registry that
    > their company is active and has no liens, and give me today's
@@ -243,7 +258,7 @@ reconnect, or start a new session.
    same number as its TIN), checks its liens and reads the National Bank
    of Georgia's rate. No connection is needed for these lookups.
 
-10. **Find an e-invoice without its number**
+11. **Find an e-invoice without its number**
 
     > Find the e-invoice we received at the end of August for 210.70 GEL,
     > and show its lines.
@@ -251,7 +266,7 @@ reconnect, or start a new session.
     Claude searches the received invoices in one call and reads the
     match. Nothing is changed in RS.GE.
 
-11. **A month's VAT from the e-invoices**
+12. **A month's VAT from the e-invoices**
 
     > What is October's VAT: output, input and the difference?
 
@@ -260,7 +275,7 @@ reconnect, or start a new session.
     corrects), and says that the VAT return can still differ. Nothing is
     changed in RS.GE.
 
-12. **Fix the price on a waybill that already has an invoice**
+13. **Fix the price on a waybill that already has an invoice**
 
     > Waybill 0987666077 should have been 25 GEL, not 125. Fix it.
 
@@ -270,7 +285,7 @@ reconnect, or start a new session.
     change and saves the correction only after you confirm; it sends it
     to the buyer only after a second yes.
 
-13. **Invoice a waybill's parts together with the labour**
+14. **Invoice a waybill's parts together with the labour**
 
     > Invoice waybill 1011410902 and add 2 hours of labour at 120 GEL and a
     > 50 GEL call-out, both with VAT. Put order PO-118 on the first line.
@@ -293,5 +308,5 @@ reconnect, or start a new session.
 [MIT](LICENSE).
 
 waybill.ge is not affiliated with rs.ge, Balance.ge, QuickShipper, OneSoft,
-1C, Bank of Georgia, TBC Bank, ProCredit Bank, the National Agency of
+1C, GeoNav, Bank of Georgia, TBC Bank, ProCredit Bank, the National Agency of
 Public Registry or the National Bank of Georgia.
