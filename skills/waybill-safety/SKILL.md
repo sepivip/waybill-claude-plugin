@@ -627,6 +627,19 @@ when the user has more than one.
 - `onesoft_get_document` takes a document `number` as well as a
   `ref_key`. When its answer lists `candidates` (two documents share the
   number), show them and ask which one is meant; never pick one yourself.
+- Every 1C document type keeps its own number counter, usually with the
+  same prefix, so one sale can have a delivery note `LAB1-000078` and a
+  payment request `LAB1-000075`. Name a number together with its
+  `document_type_name` (1C's own name for the type), and never give one
+  type's number as another's. When the user says "invoice number"
+  (ინვოისის ნომერი) they usually mean the payment request's
+  (`Document_СчетНаОплату`, "გადახდის მოთხოვნა"); list those with
+  `posted_only=false`, since they are often unposted. `based_on` is the
+  document a row was made from; to see what was made from a row, pass
+  the types in `documents_based_on`. Match documents by these links, not
+  by nearby numbers or dates. When `meta.links.complete` is false, a link
+  read failed: say the links may be partial and name the types in
+  `meta.links.unreadable`, never "no related documents".
 - In 1C balances `advances` is negative and `net` is `debt + advances`;
   never subtract advances from debt.
 - For "the last sale to X" or "what did we invoice X", use
