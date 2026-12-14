@@ -182,7 +182,7 @@ changes some dates on its own when it saves a correction (a start date
 earlier than the activation time, a closed waybill's close and delivery
 dates): when `edit.message` names them, show them with the change before
 the yes, and after the save tell the user what `also_changed` lists. The
-tool refuses a cancelled waybill or a sub-waybill, and RS.GE refuses
+tool refuses a waybill the buyer rejected or a sub-waybill, and RS.GE refuses
 some periods and some closed waybills; then nothing changed, so tell the
 user to correct it on eservices.rs.ge.
 
