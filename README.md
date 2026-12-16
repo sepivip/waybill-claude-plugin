@@ -11,7 +11,8 @@ rates, in plain language.
 ## What it does
 
 - **RS.GE e-waybills:** look up counterparties by TIN, draft waybills,
-  activate them after you confirm, find issued and received waybills by
+  activate them after you confirm (several approved drafts in one go, or
+  save and activate in one step), find issued and received waybills by
   buyer or supplier, date, amount or text in the comment (such as an
   order number), with totals, or read one by the number printed on it.
   Close delivered waybills, confirm or reject incoming ones, and create

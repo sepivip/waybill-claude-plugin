@@ -1,6 +1,6 @@
 ---
 name: waybill-safety
-description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, GeoNav, the banks, NAPR or NBG). Show the draft and get an explicit yes before activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, replace_invoice_draft, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, request_invoices_from_sellers, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm draft edits before update_waybill_draft and activation, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, keep 1C trial balance windows narrow, remember the bank and GeoNav tools only read, never search the public registry for people or guess when NAPR or NBG is down, and never ask for passwords or API keys in chat.
+description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, GeoNav, the banks, NAPR or NBG). Show the draft and get an explicit yes before activate_waybill(s), save_and_activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, replace_invoice_draft, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, request_invoices_from_sellers, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm draft edits before update_waybill_draft and activation, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, keep 1C trial balance windows narrow, remember the bank and GeoNav tools only read, never search NAPR for people or guess when NAPR or NBG is down, and never ask for passwords or API keys in chat.
 ---
 
 # waybill.ge safety
@@ -18,6 +18,19 @@ happen and obtain an explicit "yes" (or an equally clear instruction):
   and after, removed lines and the new total.
 - `activate_waybill`: sends the draft to RS.GE and makes it legally
   effective. It can later be cancelled, never returned to draft.
+- `activate_waybills`: activates several drafts in one call. List each
+  draft (id, buyer, amount, goods) and activate only the set the user
+  said yes to, never "all drafts" on your own. Report each result's
+  outcome and number; check an `unverified` one with `get_waybill`
+  before trying again.
+- `save_and_activate_waybill`: saves and activates a new waybill in one
+  call, with no draft for the user to check. Use it only after the user
+  saw the full waybill (buyer, route, transport, every goods line and
+  the total) and said yes to issuing it now; otherwise save a draft
+  first. If it answers `saved: true`, the draft exists, and `saved:
+  null` means it may: never save it again; find it first. With
+  `saved: true` and `SAVE_UNVERIFIED`, it may already be active: check
+  `get_waybill` before editing or activating it.
 - `close_waybill`: marks the goods as delivered.
 - `send_waybill_to_transporter`: forwards a carrier draft (transport
   type 7) to its transporter company, which then adds its own driver
