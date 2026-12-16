@@ -95,7 +95,9 @@ rates, in plain language.
   company in the National Agency of Public Registry (NAPR): its status
   and legal form, the liens recorded against it, and the registration
   applications for a property by cadastral code. Get the National Bank
-  of Georgia's official exchange rates for any day. These read public
+  of Georgia's official exchange rates for any day, or for a range of up
+  to a year (an older range can take a few requests: the first answer can list
+  days not filled yet in `missing_days`). These read public
   sources and need no connection. They look up companies and property,
   not people.
 
