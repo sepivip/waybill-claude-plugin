@@ -673,10 +673,17 @@ They need no connection or company label, and no confirmation.
   Look up one counterparty at a time; they are not for bulk checks.
 - `nbg_exchange_rates` takes a list of `currencies` (omit it for all), a
   `date` and a `language`, so one call covers several currencies for a
-  day; call once per day for a series. An NBG `rate` is GEL per
+  day. For a series, pass `date_from`, `date_to` (up to 366 days) and a
+  list of 1 to 10 `currencies` in one call instead of one call per day.
+  An older range can take a few calls: days in `missing_days` were not
+  filled yet, so call again with the same range, and if a call fills
+  nothing new, stop: report those days as not filled yet and suggest
+  trying later.
+  An NBG `rate` is GEL per
   `quantity` units (AMD per 1000, JPY per 100), so use `rate_per_unit`
-  for one unit. On a weekend or holiday `valid_from` shows the earlier
-  set in force. These are official reference rates, not a bank's buy or
+  for one unit. In a single-day answer on a weekend or holiday
+  `valid_from` shows the earlier set in force (a series answer has no
+  `valid_from`). These are official reference rates, not a bank's buy or
   sell rates; attribute them to the National Bank of Georgia.
 - `SERVICE_UNAVAILABLE` from any of the four means the public source did
   not answer or is paused after a captcha; from a `napr_*` tool it can
