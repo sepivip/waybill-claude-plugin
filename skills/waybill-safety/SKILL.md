@@ -305,6 +305,17 @@ For a month's VAT (output, input and the difference), call
 e-invoices only, so tell the user the VAT return can differ (imports,
 reverse charge, invoices registered later).
 
+For a month's sales (the VAT return's sales annex), call
+`vat_period_summary` with `include_sales=true` and use its `sales`, never
+the issued invoices' `output`: many waybills never get a tax invoice.
+Sales are the goods on sales waybills activated in the month plus the
+service part of the month's supply invoices (an invoice's amount minus
+the waybills of that month bound to it; waybills of other months bound to
+it are listed with their amount, not subtracted). Give the user the cut-off it names and its
+warnings, show advances and returns as listed (not added), and call the
+figure "sales recorded on RS.GE": sales outside RS.GE are added by a
+person, so it is never the return's final sales figure.
+
 ## Never ask for passwords in chat
 
 Never ask the user to type an RS.GE, Balance.ge, QuickShipper or 1C
