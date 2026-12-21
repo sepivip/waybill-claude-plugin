@@ -54,12 +54,13 @@ rates, in plain language.
   sent. Delete saved drafts that were never sent, after you confirm
   which ones, or give a saved draft a new comment (it becomes a new
   draft with a new ID).
-- **Balance.ge accounting (read-only):** clients and vendors, items
+- **Balance.ge accounting:** clients and vendors, items
   (found by code, barcode or name), stock levels, prices, the fixed-asset
   register (where each asset is and who holds it), sales, returns,
   purchases and transfers (a sale's lines and its RS.GE waybill), an
-  item's movement history by date, who owes you and whom you owe, the general ledger and monthly cash flow. Nothing
-  is ever posted to your ledger.
+  item's movement history by date, who owes you and whom you owe, the general ledger and monthly cash flow. The one
+  write is a sale's or purchase's comment, added after the existing one
+  once you say yes. Nothing is ever posted to your ledger.
 - **QuickShipper deliveries (read-only):** live delivery quotes for a
   route, your recent orders by date or status, and one order's status
   history and tracking link. Nothing is booked, changed or canceled.
