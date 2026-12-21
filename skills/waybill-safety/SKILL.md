@@ -1,6 +1,6 @@
 ---
 name: waybill-safety
-description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, GeoNav, the banks, NAPR or NBG). Show the draft and get an explicit yes before activate_waybill(s), save_and_activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, replace_invoice_draft, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, request_invoices_from_sellers, confirm_special_invoice, reject_special_invoice or confirm_special_invoice_cancellation, confirm draft edits before update_waybill_draft and activation, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, keep 1C trial balance windows narrow, remember the bank and GeoNav tools only read, never search NAPR for people or guess when NAPR or NBG is down, and never ask for passwords or API keys in chat.
+description: Use whenever you work with the waybill.ge MCP tools (RS.GE waybills and e-invoices, Balance.ge, QuickShipper, 1C, GeoNav, the banks, NAPR or NBG). Show the draft and get an explicit yes before activate_waybill(s), save_and_activate_waybill, close_waybill, send_waybill_to_transporter, confirm_waybill, correct_waybill, save_invoice_from_waybill, save_invoice_from_waybills, update_invoice_lines, delete_invoice_drafts, replace_invoice_draft, correct_invoice, send_invoice, attach_advance_invoice, attach_invoices_to_declaration, confirm_received_invoices, request_invoices_from_sellers, confirm_special_invoice, reject_special_invoice, confirm_special_invoice_cancellation or balance_set_document_comment, confirm update_waybill_draft edits, sum a month's VAT with vat_period_summary, treat QuickShipper quotes as prices, keep 1C trial balance windows narrow, remember the bank and GeoNav tools only read, never search NAPR for people or guess when NAPR or NBG is down, and never ask for passwords or API keys in chat.
 ---
 
 # waybill.ge safety
@@ -13,6 +13,9 @@ Service (RS.GE). Some of them cannot be undone.
 Before you call any of these tools, show the user exactly what will
 happen and obtain an explicit "yes" (or an equally clear instruction):
 
+- `balance_set_document_comment`: changes the comment of a Balance.ge
+  sale or purchase. Call it with `validate_only: true`, show the
+  document, its current comment and the new one, then write.
 - `update_waybill_draft`: overwrites saved fields and can remove goods
   lines. Show the company, draft id, changed fields and goods before
   and after, removed lines and the new total.
@@ -379,10 +382,16 @@ by side, each with its TIN or person reference and what tells them apart
 row the IBAN, otherwise the last waybill or invoice with that person), and
 ask which one is meant.
 
-## Balance.ge is read-only
+## Balance.ge: reads, and one comment write
 
-The Balance.ge tools only read data. Nothing is ever posted to or
-changed in the user's ledger, so no confirmation is needed for them.
+Every Balance.ge tool only reads, except `balance_set_document_comment`.
+That one changes the comment on a sale or purchase in the user's books.
+Run it with `validate_only: true` first, show the document, its current
+comment and the new one, and run it for real only after an explicit yes.
+It adds the new text after the existing comment by default
+(`mode: "append"`); use `mode: "replace"` only when the user asks to
+overwrite. On `reason: outcome_unknown`, read the document again before
+any retry. Nothing else is ever posted to or changed in the ledger.
 
 If `balance_list_companies` marks a company `needs_repair: true`, do
 not pass its label to any other Balance tool and do not run
@@ -454,9 +463,12 @@ Read sales, sales returns, purchases and transfers between warehouses
 with `balance_list_documents` (a date range, a page at a time) and one
 in full with `balance_get_document`. A sale's `WaybillID` is the number
 printed on its RS.GE waybill: open it with `get_waybill(number=...)`,
-never as `waybill_id`. Purchases come as totals only: say Balance's API
-has no purchase lines. Document numbers repeat across years, so on
-`reason: ambiguous` narrow by date or use the uid.
+never as `waybill_id`. A purchase also carries a `ledger` block with its
+number, comment, RS.GE waybill number and postings, read from the
+ledger. When `ledger` is missing, the ledger details are unavailable,
+not absent: report the `lines_note` that comes instead, which says why.
+Document numbers repeat across years, so on `reason: ambiguous` narrow
+by date or use the uid.
 
 For "when did X last move?", "who bought the last X?" or "where did it
 go?", read `balance_item_movements` (the item by code, barcode, name or
