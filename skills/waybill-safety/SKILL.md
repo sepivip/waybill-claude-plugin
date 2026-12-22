@@ -459,14 +459,20 @@ can still say in operation after a sale or write-off. Its purchase,
 depreciation and disposal postings come from
 `balance_fetch_general_ledger` with `analytic` set to "Name, Code".
 
-Read sales, sales returns, purchases and transfers between warehouses
-with `balance_list_documents` (a date range, a page at a time) and one
-in full with `balance_get_document`. A sale's `WaybillID` is the number
+Read sales, sales returns, purchases, transfers between warehouses and
+the waybills Balance issued (`issued_waybill`) with
+`balance_list_documents` (a date range, a page at a time) and one in full with `balance_get_document`. A sale's `WaybillID` is the number
 printed on its RS.GE waybill: open it with `get_waybill(number=...)`,
 never as `waybill_id`. A purchase also carries a `ledger` block with its
 number, comment, RS.GE waybill number and postings, read from the
 ledger. When `ledger` is missing, the ledger details are unavailable,
 not absent: report the `lines_note` that comes instead, which says why.
+An issued waybill has no goods or amounts: read them with
+`get_waybill(number=WaybillID)` or from the sale with the same
+`WaybillID`. Without a `WaybillID`, open it with
+`get_waybill(waybill_id=rs_waybill_id)`. Only when both and the status are
+null was it not sent to RS.GE. Its `WaybillStatus` is what Balance last saw, so check RS.GE before saying a
+waybill is active or cancelled.
 Document numbers repeat across years, so on `reason: ambiguous` narrow
 by date or use the uid.
 

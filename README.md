@@ -57,7 +57,8 @@ rates, in plain language.
 - **Balance.ge accounting:** clients and vendors, items
   (found by code, barcode or name), stock levels, prices, the fixed-asset
   register (where each asset is and who holds it), sales, returns,
-  purchases and transfers (a sale's lines and its RS.GE waybill), an
+  purchases, transfers (a sale's lines and its RS.GE waybill) and the
+  waybills Balance issued, an
   item's movement history by date, who owes you and whom you owe, the general ledger and monthly cash flow. The one
   write is a sale's or purchase's comment, added after the existing one
   once you say yes. Nothing is ever posted to your ledger.
