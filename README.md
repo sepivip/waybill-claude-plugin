@@ -15,6 +15,8 @@ rates, in plain language.
   save and activate in one step), find issued and received waybills by
   buyer or supplier, date, amount or text in the comment (such as an
   order number), with totals, or read one by the number printed on it.
+  List the goods lines of up to a year of waybills in one call, and see
+  which waybills and e-invoices changed since your last check.
   Close delivered waybills, confirm or reject incoming ones, and create
   invoices from waybills. When a transporter company carries the goods,
   draft a carrier waybill and send it to the transporter after you
@@ -36,7 +38,7 @@ rates, in plain language.
   payments, refunds and offsets). The connected RS.GE user needs the
   *აღრიცხვა ანგარიშგება* read right.
 - **RS.GE e-invoices:** find invoices you issued or received by
-  counterparty, date, RS.GE number or amount, add up a month's output
+  counterparty, date, RS.GE number, amount or comment text, add up a month's output
   and input VAT in one step, confirm the received invoices you name as
   their buyer after you see them and say yes, ask the sellers of
   waybills you received for their missing invoices (one request per
