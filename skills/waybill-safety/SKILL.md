@@ -277,7 +277,8 @@ supplies. On a received invoice, `buyer_actions` names what the buyer
 can still do; issuing a special invoice still happens on eservices.rs.ge.
 
 To find an e-invoice, call `list_invoices` with what you know: the
-counterparty's TIN or name, the RS.GE number, dates or the amount. Then
+counterparty's TIN or name, the RS.GE number, dates, the amount or
+`note`, text in its comment such as an order number. Then
 read the row with `get_invoice` and its `invoice_id`, or pass the
 printed series and number (for example `ეა-86 5655835`) to `get_invoice`
 directly. For the number printed on a waybill (for example
@@ -293,6 +294,22 @@ one by one: each call is a separate RS.GE request, so it takes many
 minutes and loads RS.GE for every waybill.ge customer. After 20 lookups
 in 10 minutes that find nothing, waybill.ge pauses that tool. If a
 search finds nothing, widen the dates or ask the user.
+
+For goods over a period (what was shipped or received, or every waybill
+that carried an item), call `list_waybill_goods`: one row per goods
+line, up to 366 days in one call. Read every page before adding
+quantities up, leave out drafts, deleted and deactivated waybills, and
+count returns (type 5) apart. Internal transfers (type 1) are not sales,
+and a distribution waybill (type 4) and its sub-waybills (type 6) can
+carry the same goods, so count one or the other.
+
+To follow what changed since the last check, call
+`list_waybill_changes` or `list_invoice_changes` with `since`, and keep
+the answer's `next_since` for the next check. RS.GE does not say what
+changed, only which documents did: compare each row with what you knew,
+and never state a change the row does not show. In `get_invoice`,
+`note_read: false` means the comment could not be read, not that there
+is none.
 
 Waybill list rows are short: the number, status, amount, the other
 party and the fields that have a value. Read the goods, addresses and
