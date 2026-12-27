@@ -476,8 +476,9 @@ can still say in operation after a sale or write-off. Its purchase,
 depreciation and disposal postings come from
 `balance_fetch_general_ledger` with `analytic` set to "Name, Code".
 
-Read sales, sales returns, purchases, transfers between warehouses and
-the waybills Balance issued (`issued_waybill`) with
+Read sales, sales returns, purchases, transfers between warehouses,
+the waybills Balance issued (`issued_waybill`) and cash receipts
+(`cash_receipt`) with
 `balance_list_documents` (a date range, a page at a time) and one in full with `balance_get_document`. A sale's `WaybillID` is the number
 printed on its RS.GE waybill: open it with `get_waybill(number=...)`,
 never as `waybill_id`. A purchase also carries a `ledger` block with its
@@ -492,6 +493,15 @@ null was it not sent to RS.GE. Its `WaybillStatus` is what Balance last saw, so 
 waybill is active or cancelled.
 Document numbers repeat across years, so on `reason: ambiguous` narrow
 by date or use the uid.
+
+When asked which Balance sales are unpaid, tie a payment to a sale only by
+what Balance recorded: a cash receipt's `BaseDocument` (the sale it pays
+when `BaseDocumentType` is `sale`; null when none was recorded), the
+sale's `PaidDownPayments`, or an order, invoice or waybill number in a
+bank receipt's text (`DocumentComments` in the ledger, with `view="full"`),
+when that number leads to exactly one sale. List payments that name no
+sale, or fit more than one, separately, beside the client's total from
+`balance_client_balances`. Never assign them by amount or date as a fact.
 
 For "when did X last move?", "who bought the last X?" or "where did it
 go?", read `balance_item_movements` (the item by code, barcode, name or
