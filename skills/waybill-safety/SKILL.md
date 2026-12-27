@@ -188,13 +188,13 @@ tool. Offer to prepare revised details instead.
 To correct an active or closed waybill, read it with `get_waybill`
 first: its `edit` says which tool can change it, or why none can. Pass
 only what changes to `correct_waybill`: lines by their `items[].id`, new
-lines, removed lines, addresses, driver, vehicle, transport cost or
-comment. Leave `amount` out: a line's amount is its quantity times its
-price. A correction keeps the waybill's status, type and buyer. A
+lines, removed lines, addresses, driver, vehicle, trailer (road waybills
+only), transport cost or comment. Leave `amount` out: a line's amount is
+its quantity times its price. A correction keeps the waybill's status, type and buyer. A
 carrier waybill is corrected only after its transporter has taken it,
-and its driver, vehicle and transport type stay as the transporter set
-them; say it is a carrier waybill when you show the change. RS.GE also
-changes some dates on its own when it saves a correction (a start date
+and its driver, vehicle, trailer and transport type stay as the
+transporter set them; say it is a carrier waybill when you show the
+change. RS.GE also changes some dates on its own when it saves a correction (a start date
 earlier than the activation time, a closed waybill's close and delivery
 dates): when `edit.message` names them, show them with the change before
 the yes, and after the save tell the user what `also_changed` lists. The
